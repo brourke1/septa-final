@@ -1,19 +1,142 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles.css">
-    <title>SEPTA Final</title>
-</head>
-<body>
+    <head>
+        <meta charset="utf-8">
+        <meta name="description" content="">
+        <title>
+            SEPTA vs US subways
+        </title>
+        <link rel="shortcut icon" type="image/x-icon" href="./img/septa.png">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/6.7.0/d3.min.js"></script>
+    </head>
+    <body>
+    <style>
+    :root {
+        --page: #f6f7f9;
+        --surface: #ffffff;
+        --ink: #14171c;
+        --ink2: #5b6370;
+        --grid: #e3e6eb;
+        --axis: #bcc2cc;
+        --hair: rgba(20, 23, 28, 0.12);
+        --s1: #257de0;
+        --s2: #f47230;
+        --s3: #00b894;
+        --display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+        --body: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+        background: #f6f7f9;
+        color: #5b6370;
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .s1.sw, .sw.s1 { background: var(--s1); }
+    .s2.sw, .sw.s2 { background: var(--s2); }
+    .sw.s3 { background: var(--s3); }
+    .legend .sw { width: 11px; height: 11px; border-radius: 50%; }
+    .start { padding-block: 56px 28px; }
+    .story {
+        --pad: 52px;
+        --rx: 17px;
+        position: relative;
+        padding-left: var(--pad);
+        padding-block: 12px 24px;
+    }
+
+    .story::before {
+        content: "";
+        position: absolute;
+        left: calc(var(--rx) - 2px);
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: #5b6370;
+        border-radius: 2px;
+    }
+    .stop {
+        position: absolute;
+        left: calc(var(--rx) - var(--pad) - 10px);
+        top: 44px;
+        width: 20px;
+        height: 20px;
+        box-sizing: border-box;
+        border-radius: 50%;
+        border: 4px solid #5b6370;
+        background: var(--page);
+    }
+    .col {
+        max-width: 980px;
+        margin: 0 auto;
+        padding-left: max(16px, env(safe-area-inset-left, 0px));
+        padding-right: max(16px, env(safe-area-inset-right, 0px));
+    }
+    .station { position: relative; padding-block: 44px 28px; min-width: 0; }
+    .station .kicker { margin-bottom: 6px; padding-top: 1px; }
+    .station p { margin: 0 0 14px; max-width: 62ch; }
+    .station p.caveat { color: var(#5b6370); font-size: 0.9375rem; }
+    @media (max-width: 640px) {
+        .story { --pad: 36px; --rx: 11px; }
+    }
+    .chart { width: 100%; min-width: 0; margin-top: 4px; }
+    .chart svg { display: block; overflow: hidden; max-width: 100%; }
+    .dot { stroke: var(#f6f7f9); stroke-width: 2.5; }
+    .dot.s1 { fill: var(--s1); }
+    .dot.s2 { fill: var(--s2); }
+    .dot.s3 { fill: var(--s3); }
+    .start .lede { margin: 22px 0 0; max-width: 58ch; font-size: 1.125rem; color: var(#5b6370); }
+    .stats { display: flex; flex-wrap: wrap; gap: 20px 48px; margin-top: 32px; }
+    .stat span.what { grid-column: 2; color: var(#5b6370); font-size: 0.875rem; }
+    .stat { display: grid; grid-template-columns: auto auto; column-gap: 12px; align-items: baseline; }
+    .stat .sw { width: 14px; height: 14px; border-radius: 50%; align-self: center; }
+    @media (max-width: 640px) {
+        .story { --pad: 36px; --rx: 11px; }
+    .hero { padding-top: 40px; }
     
-    <div class="compare-maps"></div>
-    <div class="ridership"></div>
-    <div class="history"></div>
-    <div class="budget"></div>
-    <div class="plan"></div>
+    }
+    </style>
+    
+    <div class="col">
+    <header class="start py-5 mb-5">
+        <h1 style="text-align: center;">Philly's SEPTA vs. New York City's MTA</h1>
+        <h3 style="text-align: center;">What does SEPTA have over similar transit systems?</h2>
+    </div>
+    <div class="col-12">
+        <div class="text-center mb-4">
+            
+              <img src="./img/septa.png" alt="SEPTA Logo" class="septa-logo img-fluid" style="max-height: 120px;">
+            
+        </div>
+    </div>
+    </header>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+    <main class="story">
+        <section class="station" id="riders">
+                <span class="stop" aria-hidden="true"></span>
+                <h3>RIDERS PER HOUR</h3>
+                <div class="col">
+                    
+                    <div class="stats" role="group" aria-label="Trips per revenue hour on heavy rail, 2024">
+                    <div class="stat"><span class="sw s1"></span><b>49</b><span class="what">SEPTA</span></div>
+                    <div class="stat"><span class="sw s2"></span><b>100</b><span class="what">MTA</span></div>
+                </div>
+                <div class="chart"></div>
+        </section>
+        <section class="station" id="serviceage">
+            <span class="stop" aria-hidden="true"></span>
+            <h4>VEHICLE AGE</h4>
+            <h3>SEPTA's rail vehicles are older than NYC</h3>
+            <div class="col"></div>
+        </section>
+        <section class="station" id="budget">
+            <div class="col"></div>
+        </section>
+    </main>
+    <script src="main.js"></script>
+    </body>
+    
 
-
-</body>
 </html>
