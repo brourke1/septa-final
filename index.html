@@ -20,8 +20,8 @@
         --grid: #e3e6eb;
         --axis: #bcc2cc;
         --hair: rgba(20, 23, 28, 0.12);
-        --s1: #257de0;
-        --s2: #f47230;
+        --s1: #f47230;
+        --s2: #257de0;
         --s3: #00b894;
         --display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
         --body: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -116,29 +116,45 @@
     <main class="story">
         <section class="station" id="riders">
                 <span class="stop" aria-hidden="true"></span>
-                <h3>RIDERS PER HOUR</h3>
-                <div class="col">
-                    
-                    <div class="stats" role="group" aria-label="Trips per revenue hour on heavy rail, 2024">
-                    <div class="stat"><span class="sw s1"></span><b>49</b><span class="what">SEPTA</span></div>
-                    <div class="stat"><span class="sw s2"></span><b>100</b><span class="what">MTA</span></div>
+                <h3>RIDERS PER DAY</h3>
+                
                 </div>
-                <div class="chart" id="ridership"></div>
+            <div class="chart" id="ridership"></div>
         </section>
         <section class="station" id="serviceage">
             <span class="stop" aria-hidden="true"></span>
             <h4>VEHICLE AGE</h4>
-            <h3>SEPTA's rail vehicles are older than NYC</h3>
             <div class="col"></div>
             <div class="chart" id="vehicleage"></div>
         </section>
-        <section class="station" id="budget">
+        <section class="station" id="budgetcmp">
             <h4>CAPITAL COMPARISONS</h4>
             <h3>How much of each budget goes to what</h3>
             <div class="col"></div>
-            
             <div class="chart" id="capital"></div>
         </section>
+        <div id="field">
+        <section aria-labelledby="fld-h2">
+          <h3 id="fld-h2">Comparing SEPTA to other transportation agencies by mode</h3>
+          <div class="f-controls" role="group" aria-label="Choose a mode"><div class="f-seg" id="fld-modes"></div></div>
+          <p id="fld-mnote"></p>
+          <div class="f-legend">
+                <span class="f-key">
+                        <span class="f-sw septa"></span>
+                            SEPTA
+                </span>
+                <span class="f-key">
+                    <span class="f-sw grey"></span>
+                        MTA (New York City Transit), labeled
+                </span>
+                <span class="f-key">
+                    <span class="f-sw grey" style="width:8px;height:8px">
+                    </span>Other agencies</span>
+                    <span class="f-key">Bar marks the median</span></div>
+          <p id="fld-pincap" hidden></p>
+          <div id="fld-chart"></div>
+          <p class="f-fine">Hover a dot to see its agency and percentages</p>
+        </div>
     </main>
     <script src="main.js"></script>
     </body>
