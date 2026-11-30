@@ -69,7 +69,8 @@ const U = {
     ['capital.js',    '#budgetcmp'],
     ['capitalrate.js', '#capitalrate'],
     ['ridership.js',  '#ridership'],
-    ['field.js', '#field']
+    ['field.js', '#field'],
+    ['population.js', '#populationcmp']
   ];
 
   const loadScript = src => new Promise((resolve, reject) => {

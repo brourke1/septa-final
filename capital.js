@@ -52,13 +52,13 @@
   const ROWS = [
     { k: 'total', label: 'Total budget', sub: 'Includes debt service', total: true,
       d: 'SEPTA: all divisions, including debt service interest and depreciation. MTA: operating expenses plus debt service.' },
-    { k: 'ex', label: 'Excluding debt service', sub: 'and depreciation', total: true,
+    { k: 'ex', label: 'Excluding debt service', total: true,
       d: 'SEPTA total less debt service interest and depreciation. MTA operating expenses before debt service.' },
-    { k: 'city', label: 'City transit', sub: 'SEPTA City Transit · MTA NYCT + MTA Bus',
+    { k: 'city', label: 'City transit', sub: 'SEPTA City Transit vs. MTA NYCT + MTA Bus',
       d: 'SEPTA City Transit (Philadelphia buses, subway, trolleys) vs. New York City Transit plus MTA Bus Company.' },
-    { k: 'rail', label: 'Commuter rail', sub: 'SEPTA Regional Rail · LIRR + Metro-North',
+    { k: 'rail', label: 'Commuter rail', sub: 'SEPTA Regional Rail vs. LIRR + Metro-North',
       d: 'SEPTA Regional Rail vs. Long Island Rail Road plus Metro-North.' },
-    { k: 'sub', label: 'Suburban and other', sub: 'SEPTA Victory + Frontier · MTA SIR + B&T',
+    { k: 'sub', label: 'Suburban and other', sub: 'SEPTA Bus Depots vs. MTA SIR + B&T',
       d: 'SEPTA’s suburban bus and trolley companies vs. Staten Island Railway plus Bridges and Tunnels.' },
     { k: 'hq', label: 'Headquarters and other', sub: 'MTA only',
       d: 'MTA headquarters, construction and development, bus company corporate, captive insurer and other accounts. SEPTA allocates headquarters costs to its operating companies.' }

@@ -10,8 +10,7 @@
   var MODES = [
     { k: 'HR', name: 'Heavy rail' },
     { k: 'CR', name: 'Commuter rail' },
-    { k: 'MB', name: 'Bus' },
-    { k: 'TB', name: 'Trolleybus' }
+    { k: 'MB', name: 'Bus' }
   ];
   var MEAS = [
     { k: 'trips_per_revenue_hour', name: 'Riders per revenue hour', hi: true, fmt: function (v) { return v.toFixed(1); }, ax: function (v) { return String(Math.round(v)); } },
@@ -68,9 +67,6 @@
   function controls() {
     seg('fld-modes', MODES, 'mode');
     var md = MODES.filter(function (m) { return m.k === state.mode; })[0], note = md.note;
-    if (md.k === 'MB') {
-      note = 'Bus is compared among the ' + peers('MB', 'large').length + ' agencies that run 250 or more buses in service. The thousand-odd smaller, mostly rural bus agencies are left out, since their service is not comparable.';
-    }
     document.getElementById('fld-mnote').textContent = note;
   }
 
@@ -119,7 +115,6 @@
       var pts = set.filter(function (r) { return r[ms.k] != null; });
       var g = svg.append('g').attr('class', 'row').attr('tabindex', 0).attr('role', 'group');
       var rk = rankOf(set, ms);
-      g.append('text').attr('class', 'tb').attr('x', m.l).attr('y', y0 + 16).text(ms.name);
       g.append('text').attr('class', 't').attr('x', m.l).attr('y', y0 + 34)
         .text(rk ? 'SEPTA: ' + rankText(rk, ms) + ' · median ' + ms.fmt(rk.med) : 'SEPTA does not report this for the mode');
       if (!pts.length) return;
