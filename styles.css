@@ -1,0 +1,33 @@
+/* Styles for the SEPTA Against the Field charts (field.js). Everything is scoped to #field; the tooltip is #fld-tip. */
+#field { --f-ink:#14171c; --f-ink2:#5b6370; --f-grid:#e3e6eb; --f-axis:#bcc2cc; --f-hair:rgba(20,23,28,.12); --f-page:#f6f7f9;
+  --f-septa:#f47230; --f-dot:#8a93a1; color:var(--f-ink2); font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+#field *, #field *::before, #field *::after { box-sizing:border-box; }
+#field h3 { font:700 clamp(1.6rem,5vw,2.2rem)/1.1 "Barlow Condensed","Arial Narrow","Helvetica Neue",sans-serif; color:var(--f-ink); margin:0 0 10px; }
+#field p { max-width:66ch; margin:0 0 14px; }
+#field .f-lede { font-size:1.1rem; color:var(--f-ink); }
+#field .f-fine { font-size:.85rem; }
+#field section { padding-block:24px; border-top:1px solid var(--f-hair); }
+#field .f-controls { margin:14px 0 6px; }
+#field .f-seg { display:inline-flex; flex-wrap:wrap; gap:6px; }
+#field .f-seg button { font:500 .9rem Inter,system-ui,sans-serif; color:var(--f-ink); background:transparent; border:1.5px solid var(--f-axis); border-radius:999px; padding:5px 14px; cursor:pointer; }
+#field .f-seg button:hover { border-color:var(--f-ink2); }
+#field .f-seg button[aria-pressed="true"] { background:var(--f-ink); color:var(--f-page); border-color:var(--f-ink); }
+#field button:focus-visible, #field .row:focus-visible { outline:2px solid var(--f-ink); outline-offset:2px; }
+#field .f-legend { display:flex; flex-wrap:wrap; gap:4px 18px; margin:10px 0 4px; font-size:.88rem; }
+#field .f-key { display:inline-flex; align-items:center; gap:7px; }
+#field .f-sw { width:12px; height:12px; border-radius:50%; display:inline-block; }
+#field .f-sw.septa { background:var(--f-septa); } #field .f-sw.grey { background:var(--f-dot); }
+#field #fld-chart svg { display:block; max-width:100%; overflow:visible; }
+#field .grid { stroke:var(--f-grid); stroke-width:1; } #field .axis { stroke:var(--f-axis); stroke-width:1; }
+#field .t { fill:var(--f-ink2); font:12px Inter,system-ui,sans-serif; }
+#field .tb { fill:var(--f-ink); font:600 14px Inter,system-ui,sans-serif; }
+#field .val { fill:var(--f-ink); font:600 12.5px Inter,system-ui,sans-serif; }
+#field .other { fill:var(--f-dot); opacity:.9; }
+#field .hi, #field .other { stroke:var(--f-page); stroke-width:1.5; }
+#field .hi.s1 { fill:var(--f-septa); } #field .hi.s2 { fill:var(--f-dot); }
+#field .med { stroke:var(--f-ink); stroke-width:2; stroke-linecap:round; }
+#field .near { fill:none; stroke:var(--f-ink); stroke-width:2; pointer-events:none; }
+#field ul { padding-left:1.1em; max-width:66ch; } #field li { margin-bottom:6px; }
+#fld-tip { position:fixed; z-index:50; pointer-events:none; max-width:260px; background:#14171c; color:#f6f7f9; border-radius:8px; padding:8px 10px; font:13px/1.4 Inter,system-ui,sans-serif; box-shadow:0 4px 16px rgba(0,0,0,.25); }
+#fld-tip[hidden] { display:none; } #fld-tip b { font-weight:700; } #fld-tip .m { opacity:.8; }
+@media (prefers-reduced-motion: reduce) { #field * { transition:none !important; animation:none !important; } }

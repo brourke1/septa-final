@@ -1,7 +1,6 @@
 (function () {
   var root = document.getElementById('field');
   if (!root || !window.d3) return;
-  var st = document.createElement('style'); st.textContent = "\n#field { --f-ink:#14171c; --f-ink2:#5b6370; --f-grid:#e3e6eb; --f-axis:#bcc2cc; --f-hair:rgba(20,23,28,.12); --f-page:#f6f7f9;\n  --f-septa:#f47230; --f-dot:#8a93a1; color:var(--f-ink2); font:16px/1.6 Inter,system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif; }\n#field *, #field *::before, #field *::after { box-sizing:border-box; }\n#field h3 { font:700 clamp(1.6rem,5vw,2.2rem)/1.1 \"Barlow Condensed\",\"Arial Narrow\",\"Helvetica Neue\",sans-serif; color:var(--f-ink); margin:0 0 10px; }\n#field p { max-width:66ch; margin:0 0 14px; }\n#field .f-lede { font-size:1.1rem; color:var(--f-ink); }\n#field .f-fine { font-size:.85rem; }\n#field section { padding-block:24px; border-top:1px solid var(--f-hair); }\n#field .f-controls { margin:14px 0 6px; }\n#field .f-seg { display:inline-flex; flex-wrap:wrap; gap:6px; }\n#field .f-seg button { font:500 .9rem Inter,system-ui,sans-serif; color:var(--f-ink); background:transparent; border:1.5px solid var(--f-axis); border-radius:999px; padding:5px 14px; cursor:pointer; }\n#field .f-seg button:hover { border-color:var(--f-ink2); }\n#field .f-seg button[aria-pressed=\"true\"] { background:var(--f-ink); color:var(--f-page); border-color:var(--f-ink); }\n#field button:focus-visible, #field .row:focus-visible { outline:2px solid var(--f-ink); outline-offset:2px; }\n#field .f-legend { display:flex; flex-wrap:wrap; gap:4px 18px; margin:10px 0 4px; font-size:.88rem; }\n#field .f-key { display:inline-flex; align-items:center; gap:7px; }\n#field .f-sw { width:12px; height:12px; border-radius:50%; display:inline-block; }\n#field .f-sw.septa { background:var(--f-septa); } #field .f-sw.grey { background:var(--f-dot); }\n#field #fld-chart svg { display:block; max-width:100%; overflow:visible; }\n#field .grid { stroke:var(--f-grid); stroke-width:1; } #field .axis { stroke:var(--f-axis); stroke-width:1; }\n#field .t { fill:var(--f-ink2); font:12px Inter,system-ui,sans-serif; }\n#field .tb { fill:var(--f-ink); font:600 14px Inter,system-ui,sans-serif; }\n#field .val { fill:var(--f-ink); font:600 12.5px Inter,system-ui,sans-serif; }\n#field .other { fill:var(--f-dot); opacity:.9; }\n#field .hi, #field .other { stroke:var(--f-page); stroke-width:1.5; }\n#field .hi.s1 { fill:var(--f-septa); } #field .hi.s2 { fill:var(--f-dot); }\n#field .med { stroke:var(--f-ink); stroke-width:2; stroke-linecap:round; }\n#field .near { fill:none; stroke:var(--f-ink); stroke-width:2; pointer-events:none; }\n#field ul { padding-left:1.1em; max-width:66ch; } #field li { margin-bottom:6px; }\n#fld-tip { position:fixed; z-index:50; pointer-events:none; max-width:260px; background:#14171c; color:#f6f7f9; border-radius:8px; padding:8px 10px; font:13px/1.4 Inter,system-ui,sans-serif; box-shadow:0 4px 16px rgba(0,0,0,.25); }\n#fld-tip[hidden] { display:none; } #fld-tip b { font-weight:700; } #fld-tip .m { opacity:.8; }\n@media (prefers-reduced-motion: reduce) { #field * { transition:none !important; animation:none !important; } }\n"; document.head.appendChild(st);
   var tipEl = document.createElement('div'); tipEl.id = 'fld-tip'; tipEl.setAttribute('role', 'status'); tipEl.hidden = true; document.body.appendChild(tipEl);
   var d3 = window.d3;
   var HERE = document.currentScript && document.currentScript.src;
@@ -115,6 +114,7 @@
       var pts = set.filter(function (r) { return r[ms.k] != null; });
       var g = svg.append('g').attr('class', 'row').attr('tabindex', 0).attr('role', 'group');
       var rk = rankOf(set, ms);
+      g.append('text').attr('class', 'tb').attr('x', m.l).attr('y', y0 + 16).text(ms.name);
       g.append('text').attr('class', 't').attr('x', m.l).attr('y', y0 + 34)
         .text(rk ? 'SEPTA: ' + rankText(rk, ms) + ' · median ' + ms.fmt(rk.med) : 'SEPTA does not report this for the mode');
       if (!pts.length) return;
@@ -149,7 +149,6 @@
         g.append('text').attr('class', 'val').attr('x', r._x).attr('y', cy + tier.dy)
           .attr('text-anchor', r._x < 60 ? 'start' : (r._x > W - 60 ? 'end' : 'middle')).text(nm + ' ' + ms.fmt(r[ms.k]));
       });
-      if (off) g.append('text').attr('class', 't').attr('x', W - m.r).attr('y', y0 + 16).attr('text-anchor', 'end').text(off + ' beyond the axis');
       if (anim) g.selectAll('text, .grid, .axis, .med').attr('opacity', 0).transition().delay(250).duration(450).attr('opacity', 1);
       g.attr('aria-label', ms.name + '. ' + (rk ? 'SEPTA ' + ms.fmt(rk.v) + ', ' + rankText(rk, ms) + '.' : 'SEPTA not reported.'));
 
