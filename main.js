@@ -68,7 +68,7 @@ const U = {
     ['vehicleage.js', '#vehicleage'],
     ['capital.js',    '#budgetcmp'],
     ['capitalrate.js', '#capitalrate'],
-    ['ridership.js',  '#ridership'],
+    ['ridership1.js',  '#ridership1'],
     ['field.js', '#field'],
     ['population.js', '#populationcmp']
   ];

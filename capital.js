@@ -16,7 +16,7 @@
       })
     ]);
   } catch (err) {
-    status.style('color', '#b42318').text('Could not load the budget data files.');
+    status.style('color', '#b42318').text('');
     return;
   }
   status.remove();

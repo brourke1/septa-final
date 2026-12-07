@@ -31,3 +31,7 @@
 #fld-tip { position:fixed; z-index:50; pointer-events:none; max-width:260px; background:#14171c; color:#f6f7f9; border-radius:8px; padding:8px 10px; font:13px/1.4 Inter,system-ui,sans-serif; box-shadow:0 4px 16px rgba(0,0,0,.25); }
 #fld-tip[hidden] { display:none; } #fld-tip b { font-weight:700; } #fld-tip .m { opacity:.8; }
 @media (prefers-reduced-motion: reduce) { #field * { transition:none !important; animation:none !important; } }
+iframe{
+  display:flex;
+  justify-content: center;
+}
