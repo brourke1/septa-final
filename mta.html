@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@5.8.0"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"name": "data-df5a81bebcc122691a8bcddb56198bb2"}, "mark": {"type": "line", "color": "steelblue", "point": true}, "encoding": {"tooltip": [{"field": "Date", "title": "Month", "type": "temporal"}, {"field": "MTA_Monthly_Ridership", "format": ",.0f", "title": "Monthly Ridership", "type": "quantitative"}], "x": {"axis": {"format": "%Y-%m", "labelAngle": -45}, "field": "Date", "title": "Date", "type": "temporal"}, "y": {"field": "MTA_Monthly_Ridership", "title": "Average Daily Ridership", "type": "quantitative"}}, "height": 400, "params": [{"name": "param_1", "select": {"type": "interval", "encodings": ["x", "y"]}, "bind": "scales"}], "title": "Monthly MTA Ridership Over Time", "width": 800, "$schema": "https://vega.github.io/schema/vega-lite/v5.8.0.json", "datasets": {"data-df5a81bebcc122691a8bcddb56198bb2": [{"Date": "2020-03-01T00:00:00", "MTA_Monthly_Ridership": 3652051.0322580645}, {"Date": "2020-04-01T00:00:00", "MTA_Monthly_Ridership": 422777.86666666664}, {"Date": "2020-05-01T00:00:00", "MTA_Monthly_Ridership": 533800.2580645161}, {"Date": "2020-06-01T00:00:00", "MTA_Monthly_Ridership": 881409.2666666667}, {"Date": "2020-07-01T00:00:00", "MTA_Monthly_Ridership": 1164584.5483870967}, {"Date": "2020-08-01T00:00:00", "MTA_Monthly_Ridership": 1280899.2258064516}, {"Date": "2020-09-01T00:00:00", "MTA_Monthly_Ridership": 2478493.6666666665}, {"Date": "2020-10-01T00:00:00", "MTA_Monthly_Ridership": 2634933.064516129}, {"Date": "2020-11-01T00:00:00", "MTA_Monthly_Ridership": 2464804.2}, {"Date": "2020-12-01T00:00:00", "MTA_Monthly_Ridership": 2349446.64516129}, {"Date": "2021-01-01T00:00:00", "MTA_Monthly_Ridership": 2220487.6129032257}, {"Date": "2021-02-01T00:00:00", "MTA_Monthly_Ridership": 2302391.464285714}, {"Date": "2021-03-01T00:00:00", "MTA_Monthly_Ridership": 2705482.064516129}, {"Date": "2021-04-01T00:00:00", "MTA_Monthly_Ridership": 2916319.9}, {"Date": "2021-05-01T00:00:00", "MTA_Monthly_Ridership": 3051206.0}, {"Date": "2021-06-01T00:00:00", "MTA_Monthly_Ridership": 3466681.566666667}, {"Date": "2021-07-01T00:00:00", "MTA_Monthly_Ridership": 3415796.4838709678}, {"Date": "2021-08-01T00:00:00", "MTA_Monthly_Ridership": 3390448.806451613}, {"Date": "2021-09-01T00:00:00", "MTA_Monthly_Ridership": 3873031.4}, {"Date": "2021-10-01T00:00:00", "MTA_Monthly_Ridership": 4160776.0322580645}, {"Date": "2021-11-01T00:00:00", "MTA_Monthly_Ridership": 4189046.533333333}, {"Date": "2021-12-01T00:00:00", "MTA_Monthly_Ridership": 3852320.9032258065}, {"Date": "2022-01-01T00:00:00", "MTA_Monthly_Ridership": 3152568.290322581}, {"Date": "2022-02-01T00:00:00", "MTA_Monthly_Ridership": 3813830.785714286}, {"Date": "2022-03-01T00:00:00", "MTA_Monthly_Ridership": 4306813.935483871}, {"Date": "2022-04-01T00:00:00", "MTA_Monthly_Ridership": 4231518.2}, {"Date": "2022-05-01T00:00:00", "MTA_Monthly_Ridership": 4315825.548387097}, {"Date": "2022-06-01T00:00:00", "MTA_Monthly_Ridership": 4462366.4}, {"Date": "2022-07-01T00:00:00", "MTA_Monthly_Ridership": 3986052.7419354836}, {"Date": "2022-08-01T00:00:00", "MTA_Monthly_Ridership": 4116774.2580645164}, {"Date": "2022-09-01T00:00:00", "MTA_Monthly_Ridership": 4595589.9}, {"Date": "2022-10-01T00:00:00", "MTA_Monthly_Ridership": 4608629.0}, {"Date": "2022-11-01T00:00:00", "MTA_Monthly_Ridership": 4547133.3}, {"Date": "2022-12-01T00:00:00", "MTA_Monthly_Ridership": 4364514.322580645}, {"Date": "2023-01-01T00:00:00", "MTA_Monthly_Ridership": 4292610.322580645}, {"Date": "2023-02-01T00:00:00", "MTA_Monthly_Ridership": 4490166.392857143}, {"Date": "2023-03-01T00:00:00", "MTA_Monthly_Ridership": 4869088.387096774}, {"Date": "2023-04-01T00:00:00", "MTA_Monthly_Ridership": 4647153.133333334}, {"Date": "2023-05-01T00:00:00", "MTA_Monthly_Ridership": 4999910.70967742}, {"Date": "2023-06-01T00:00:00", "MTA_Monthly_Ridership": 4825929.7}, {"Date": "2023-07-01T00:00:00", "MTA_Monthly_Ridership": 4369566.387096774}, {"Date": "2023-08-01T00:00:00", "MTA_Monthly_Ridership": 4531486.935483871}, {"Date": "2023-09-01T00:00:00", "MTA_Monthly_Ridership": 4696556.533333333}, {"Date": "2023-10-01T00:00:00", "MTA_Monthly_Ridership": 4926338.29032258}, {"Date": "2023-11-01T00:00:00", "MTA_Monthly_Ridership": 4772718.933333334}, {"Date": "2023-12-01T00:00:00", "MTA_Monthly_Ridership": 4484163.774193549}, {"Date": "2024-01-01T00:00:00", "MTA_Monthly_Ridership": 4319645.29032258}, {"Date": "2024-02-01T00:00:00", "MTA_Monthly_Ridership": 4543593.862068965}, {"Date": "2024-03-01T00:00:00", "MTA_Monthly_Ridership": 4682749.838709678}, {"Date": "2024-04-01T00:00:00", "MTA_Monthly_Ridership": 4828150.3}, {"Date": "2024-05-01T00:00:00", "MTA_Monthly_Ridership": 4946805.161290322}, {"Date": "2024-06-01T00:00:00", "MTA_Monthly_Ridership": 4711385.766666667}, {"Date": "2024-07-01T00:00:00", "MTA_Monthly_Ridership": 4471953.70967742}, {"Date": "2024-08-01T00:00:00", "MTA_Monthly_Ridership": 4370896.096774193}, {"Date": "2024-09-01T00:00:00", "MTA_Monthly_Ridership": 5099959.3}, {"Date": "2024-10-01T00:00:00", "MTA_Monthly_Ridership": 5397997.903225807}, {"Date": "2024-11-01T00:00:00", "MTA_Monthly_Ridership": 5003832.0}, {"Date": "2024-12-01T00:00:00", "MTA_Monthly_Ridership": 4850054.870967742}, {"Date": "2025-01-01T00:00:00", "MTA_Monthly_Ridership": 4384965.444444444}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>

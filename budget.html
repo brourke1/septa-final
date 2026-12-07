@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@5.8.0"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"name": "data-0026258ea2ee369f737781bc37d04b23"}, "mark": {"type": "line", "point": true, "strokeWidth": 3}, "encoding": {"color": {"field": "Agency", "scale": {"domain": ["MTA", "SEPTA"], "range": ["#1f77b4", "#e67e22"]}, "title": "Transit Agency", "type": "nominal"}, "tooltip": [{"field": "Year", "title": "Year", "type": "ordinal"}, {"field": "Agency", "title": "Agency", "type": "nominal"}, {"field": "Spending", "format": "$.2f", "title": "Spending", "type": "quantitative"}], "x": {"field": "Year", "title": "Year", "type": "ordinal"}, "y": {"field": "Spending", "scale": {"zero": true}, "title": "Spending ($ Billions)", "type": "quantitative"}}, "height": 400, "params": [{"name": "param_1", "select": {"type": "interval", "encodings": ["x", "y"]}, "bind": "scales"}], "title": "MTA vs. SEPTA Spending Over Time (2019\u20132024)", "width": 650, "$schema": "https://vega.github.io/schema/vega-lite/v5.8.0.json", "datasets": {"data-0026258ea2ee369f737781bc37d04b23": [{"Year": 2019, "Agency": "MTA", "Spending": 8.5}, {"Year": 2020, "Agency": "MTA", "Spending": 12.0}, {"Year": 2021, "Agency": "MTA", "Spending": 14.0}, {"Year": 2022, "Agency": "MTA", "Spending": 11.0}, {"Year": 2023, "Agency": "MTA", "Spending": 10.0}, {"Year": 2024, "Agency": "MTA", "Spending": 10.5}, {"Year": 2019, "Agency": "SEPTA", "Spending": 4.3}, {"Year": 2020, "Agency": "SEPTA", "Spending": 5.4}, {"Year": 2021, "Agency": "SEPTA", "Spending": 12.1}, {"Year": 2022, "Agency": "SEPTA", "Spending": 7.8}, {"Year": 2023, "Agency": "SEPTA", "Spending": 7.3}, {"Year": 2024, "Agency": "SEPTA", "Spending": 7.7}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>
